@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Start Your Revenue Leak Audit | AVYRA Partners">
+    <title>Get Started | AVYRA Partners</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'apple': ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            400: '#EA3B12',
+                            500: '#ea3b12',
+                            600: '#d13610',
+                        },
+                        dark: {
+                            900: '#010101',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                        },
+                    },
+                    borderRadius: {
+                        'card': '12px',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, #EA3B12 0%, #d13610 100%);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #EA3B12, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(234, 59, 18, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(234, 59, 18, 0.3);
+            box-shadow: 0 12px 40px rgba(234, 59, 18, 0.2);
+        }
+        
+        .form-input {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #EA3B12;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(234, 59, 18, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #EA3B12;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-white antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-800/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo with redirect to index.html -->
+                <a href="index.html" class="text-2xl font-bold text-gradient hover:scale-105 transition-transform">AVYRA</a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html#problem" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Problem</a>
+                    <a href="index.html#solutions" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Solutions</a>
+                    <a href="index.html#results" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Results</a>
+                    <a href="index.html#audit" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Audit</a>
+                    <a href="resources.html" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Resources</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white/80 hover:text-primary-400">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu (Hidden by default) -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-white/10">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="index.html#problem" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Problem</a>
+                    <a href="index.html#solutions" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Solutions</a>
+                    <a href="index.html#results" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Results</a>
+                    <a href="index.html#audit" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Audit</a>
+                    <a href="resources.html" class="nav-link text-white/80 hover:text-primary-400 font-medium text-sm">Resources</a>
+                    <a href="index.html" class="gradient-primary text-white px-6 py-2 rounded-card font-bold text-sm text-center hover:scale-105 transition-transform shadow-lg">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Form Section -->
+    <section class="pt-32 pb-20 bg-dark-900 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div id="leadFormContainer" class="glass-card p-8 lg:p-12">
+                <div class="text-center mb-8">
+                    <h1 class="text-4xl lg:text-5xl font-bold mb-4">
+                        Start Your <span class="text-gradient">Revenue Leak Audit</span>
+                    </h1>
+                    <p class="text-xl text-white/70 max-w-2xl mx-auto">
+                        Take 2 minutes to tell us about your business. We'll show you exactly where revenue is slipping through the cracks.
+                    </p>
+                </div>
+
+                <form id="leadForm" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-white/80 mb-2">First Name *</label>
+                            <input type="text" id="firstName" required class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-white/80 mb-2">Last Name *</label>
+                            <input type="text" id="lastName" required class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Work Email *</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="john@company.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Company Name *</label>
+                        <input type="text" id="company" required class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="Acme Corp">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-white/80 mb-2">Current Monthly Revenue *</label>
+                            <select id="revenue" required class="w-full px-4 py-3 rounded-card form-input text-white">
+                                <option value="">Select range</option>
+                                <option value="<5L">Less than ₹5L</option>
+                                <option value="5L-15L">₹5L - ₹15L</option>
+                                <option value="15L-50L">₹15L - ₹50L</option>
+                                <option value="50L-1Cr">₹50L - ₹1Cr</option>
+                                <option value=">1Cr">More than ₹1Cr</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-white/80 mb-2">Industry *</label>
+                            <select id="industry" required class="w-full px-4 py-3 rounded-card form-input text-white">
+                                <option value="">Select industry</option>
+                                <option value="saas">B2B SaaS</option>
+                                <option value="consulting">Consulting/Agency</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-white/80 mb-2">Biggest Revenue Challenge *</label>
+                        <textarea id="challenge" rows="3" required class="w-full px-4 py-3 rounded-card form-input text-white placeholder-white/40" placeholder="e.g., Leads not converting, follow-ups falling through, scaling too slowly..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" id="consent" required class="mt-1 w-5 h-5 rounded border-white/20 bg-dark-700 text-primary-400 focus:ring-primary-400">
+                            <span class="text-sm text-white/70">I agree to receive communications about my revenue audit and understand I can unsubscribe at any time.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full gradient-primary text-white px-8 py-4 rounded-card font-bold text-lg hover:scale-105 transition-transform shadow-lg" id="submitBtn">
+                        <span id="btnText">Get My Custom Audit →</span>
+                        <span id="btnLoader" class="hidden"><i class="fas fa-spinner fa-spin mr-2"></i>Processing...</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="mt-20 glass-card p-8 lg:p-12">
+                <h3 class="text-2xl font-bold text-center mb-8">Frequently Asked Questions</h3>
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-primary-400 mb-2">What happens after I submit?</h4>
+                        <p class="text-white/70">You'll be redirected to schedule your Revenue Leak Audit call on the next page.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-primary-400 mb-2">Is this really free?</h4>
+                        <p class="text-white/70">Yes. The audit is complimentary. We only work with businesses where we can prove ROI first.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-primary-400 mb-2">Do I need to prepare anything?</h4>
+                        <p class="text-white/70">Just have access to your basic metrics (lead volume, conversion rates). We'll guide you through the rest.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-800 text-white py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="text-2xl font-bold text-gradient mb-2">AVYRA Partners</div>
+                    <p class="text-white/50 text-sm">© 2025 All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="mailto:hello@avyra.partners" class="text-white/50 hover:text-primary-400 transition-colors">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== SUPABASE CONFIGURATION ====================
+        const SUPABASE_URL = 'https://bnxfvdxaqkjscocytfet.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJueGZ2ZHhhcWtqc2NvY3l0ZmV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI3ODMzNzksImV4cCI6MjA3ODM1OTM3OX0.8mDHNXWbJxkU92l7Bnik5oRvWH4D9O0YJvbFh4Id7OA';
+        
+        // Initialize Supabase client (uncomment to use)
+        // const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Mock lead storage (replace with Supabase)
+        const mockLeads = [];
+        
+        // Form elements
+        const leadForm = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        
+        // Mobile menu elements
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+        
+        // Form submission handler
+        leadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            
+            // Collect form data
+            const formData = {
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                phone: document.getElementById('phone').value,
+                revenue: document.getElementById('revenue').value,
+                industry: document.getElementById('industry').value,
+                challenge: document.getElementById('challenge').value,
+                consent: document.getElementById('consent').checked,
+                created_at: new Date().toISOString(),
+                utm_source: new URLSearchParams(window.location.search).get('utm_source') || 'organic',
+                utm_campaign: new URLSearchParams(window.location.search).get('utm_campaign') || 'direct'
+            };
+            
+            try {
+                // ==================== SUPABASE INSERT EXAMPLE ====================
+                // const { data, error } = await supabase
+                //     .from('leads')
+                //     .insert([formData])
+                //     .single();
+                
+                // if (error) throw error;
+                
+                // Mock successful submission
+                mockLeads.push(formData);
+                console.log('Lead captured:', formData);
+                
+                // Wait 1.5 seconds for UX
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Clear form fields and localStorage
+                leadForm.reset();
+                localStorage.removeItem('leadFormData');
+                
+                // Construct NeetoCal URL with prefill data
+                const baseUrl = 'https://avyrapartners.neetocal.com/meeting-with-prajwal-burug';
+                const params = new URLSearchParams({
+                    name: `${formData.first_name} ${formData.last_name}`,
+                    email: formData.email
+                });
+                
+                // Add optional parameters if they exist
+                if (formData.phone) params.append('phone', formData.phone);
+                if (formData.company) params.append('company', formData.company);
+                if (formData.revenue) params.append('revenue_range', formData.revenue);
+                if (formData.industry) params.append('industry', formData.industry);
+                
+                const redirectUrl = `${baseUrl}?${params.toString()}`;
+                
+                // Redirect to NeetoCal
+                window.location.href = redirectUrl;
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert('Something went wrong. Please try again or email us at hello@avyra.partners');
+                
+                // Reset button state
+                submitBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        });
+        
+        // Auto-save form data to localStorage
+        const formInputs = leadForm.querySelectorAll('input, select, textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('change', () => {
+                const savedData = {};
+                formInputs.forEach(i => {
+                    if (i.type === 'checkbox') {
+                        savedData[i.id] = i.checked;
+                    } else {
+                        savedData[i.id] = i.value;
+                    }
+                });
+                localStorage.setItem('leadFormData', JSON.stringify(savedData));
+            });
+        });
+        
+        // Restore saved form data on page load
+        window.addEventListener('load', () => {
+            const savedData = localStorage.getItem('leadFormData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = data[key];
+                        } else {
+                            element.value = data[key];
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
